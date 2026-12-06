@@ -57,6 +57,10 @@ Since this extension is not on the Chrome Web Store, you need to load it manuall
     *   **Enable:** If the toggle is off ("Disabled"), click it to turn the redirection **ON**. The extension will now redirect `youtube.com` URLs.
     *   **Disable:** If the toggle is on ("Enabled"), click it to turn the redirection **OFF**. The extension will stop redirecting, and `youtube.com` will load normally.
 
+4.  **Switching a Single Video:**
+    *   Click the **yout-ube** button next to the YouTube logo, **or** press `Y`, on a video page. `Y` is ignored while you're typing in a text field.
+    *   Press `Y` again on the hyphenated page to go back to the normal YouTube page.
+    *   These work even when the toggle is "Disabled".
 
 ## License
 

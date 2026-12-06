@@ -1,7 +1,22 @@
+// Tabs whose next YouTube navigation should not be redirected
+const skipRedirectTabs = new Set();
+
+// Y on the hyphenated page: go back to the normal YouTube page
+chrome.runtime.onMessage.addListener((message, sender) => {
+  if (message.type === 'open-normal' && sender.tab) {
+    skipRedirectTabs.add(sender.tab.id);
+    chrome.tabs.update(sender.tab.id, { url: message.url });
+  }
+});
+
 // Listen for navigation events
 chrome.webNavigation.onBeforeNavigate.addListener(
     async (details) => {
       if (details.frameId !== 0) {
+        return;
+      }
+
+      if (skipRedirectTabs.delete(details.tabId)) {
         return;
       }
   

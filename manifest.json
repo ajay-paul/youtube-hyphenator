@@ -1,7 +1,7 @@
 {
     "manifest_version": 3,
     "name": "YouTube-hyphenator",
-    "version": "1.2",
+    "version": "1.4",
     "description": "Enables potential interruption free viewing for YouTube. Toggle via popup.",
     "permissions": [
       "webNavigation",
@@ -11,6 +11,17 @@
     "background": {
       "service_worker": "background.js"
     },
+    "content_scripts": [
+      {
+        "matches": ["https://www.youtube.com/*"],
+        "js": ["shortcut.js", "content.js"],
+        "css": ["content.css"]
+      },
+      {
+        "matches": ["https://www.youtube-nocookie.com/embed/*"],
+        "js": ["shortcut.js", "embed.js"]
+      }
+    ],
     "action": {
       "default_popup": "popup.html",
       "default_icon": {
